@@ -1,6 +1,5 @@
-@import "@fontsource-variable/dm-sans";
-@import "@fontsource/instrument-serif/latin-400.css";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/source-sans-3";
 :root {
   --ink: #163c4c;
   --blue: #205c7b;
@@ -10,8 +9,12 @@
   --clay: #a94828;
   --gold: #efb164;
   --muted: #50636a;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "DM Sans Variable", Arial, sans-serif;
+  --display: "Bricolage Grotesque Variable", Arial, sans-serif;
+  --sans: "Source Sans 3 Variable", "Segoe UI", sans-serif;
+  --page-title: clamp(2.35rem, 1.65rem + 3vw, 4.25rem);
+  --section-title: clamp(1.85rem, 1.4rem + 1.85vw, 3rem);
+  --subheading: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  --card-title: clamp(1.16rem, 1rem + 0.65vw, 1.48rem);
   color: var(--ink);
   background: var(--paper);
   font: 100%/1.58 var(--sans);
@@ -22,6 +25,7 @@
 }
 body {
   margin: 0;
+  font-size: 1.125rem;
 }
 img {
   display: block;
@@ -67,28 +71,30 @@ fieldset {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.06;
+  font-family: var(--display);
+  font-weight: 650;
+  line-height: 1.14;
+  text-wrap: balance;
 }
 h1 {
-  font-size: clamp(4rem, 7.6vw, 7.6rem);
+  font-size: var(--page-title);
   letter-spacing: -0.04em;
 }
 h2 {
-  font-size: clamp(2.6rem, 4.45vw, 4.6rem);
+  font-size: var(--section-title);
   letter-spacing: -0.032em;
 }
 h3 {
-  font-size: 2rem;
+  font-size: var(--card-title);
   letter-spacing: -0.025em;
 }
 small,
 .small-label {
   font-size: 0.82rem;
 }
-em {
-  font-weight: 400;
+h1 em {
+  font-style: normal;
+  font-weight: 550;
 }
 p {
   color: var(--muted);
@@ -148,7 +154,7 @@ p {
   font-size: 0.76rem;
   font-weight: 650;
   line-height: 1.45;
-  letter-spacing: 0.145em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .kicker {
@@ -236,6 +242,7 @@ header {
   width: 100%;
 }
 .brand > span:last-child {
+  font-family: var(--display);
   font-size: 1.04rem;
   font-weight: 650;
   letter-spacing: 0.085em;
@@ -254,7 +261,7 @@ header {
   margin-left: auto;
 }
 .header-inner nav a {
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 550;
   white-space: nowrap;
 }
@@ -335,8 +342,8 @@ header {
   color: #f0bf86;
 }
 .hero-copy h1 {
-  font-size: clamp(4.5rem, 7.45vw, 7.8rem);
-  line-height: 0.98;
+  font-size: clamp(2.6rem, 1.1rem + 4.3vw, 5rem);
+  line-height: 1.03;
   color: #fbf8ee;
 }
 .hero-copy h1 em,
@@ -346,7 +353,7 @@ header {
 .hero-copy > p:not(.kicker) {
   color: #dbe4e3;
   max-width: 505px;
-  font-size: clamp(1rem, 1.22vw, 1.18rem);
+  font-size: clamp(1.06rem, 0.98rem + 0.25vw, 1.2rem);
   line-height: 1.65;
   margin: 23px 0 28px;
 }
@@ -441,10 +448,11 @@ header {
 }
 .slide-caption .small-label {
   color: #f4d8b7;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
 }
 .slide-caption a {
-  font: 400 clamp(1.85rem, 2.7vw, 3rem) / 1.1 var(--serif);
+  font: 600 var(--subheading) / 1.18 var(--display);
+  letter-spacing: -0.025em;
 }
 .slide-caption a:hover {
   text-decoration: underline;
@@ -605,11 +613,10 @@ header {
 .card-body small,
 .programme-list small {
   color: var(--clay);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
 }
 .card-body h3 {
   margin: 8px 0 10px;
-  font-size: clamp(1.65rem, 2.15vw, 2.45rem);
 }
 .card-body p,
 .programme-list p {
@@ -683,7 +690,7 @@ header {
 .two-features h2,
 .prose h2,
 .feature-card h2 {
-  font-size: clamp(2.1rem, 3vw, 3.15rem);
+  font-size: var(--subheading);
 }
 .two-features p,
 .prose p,
@@ -772,10 +779,6 @@ footer {
   color: #567079;
   margin-bottom: 24px;
 }
-.page-intro h1,
-.giving-story h1 {
-  font-size: clamp(3.7rem, 6.5vw, 6.4rem);
-}
 .page-intro .container > p:last-child:not(.kicker) {
   font-size: 1.12rem;
   max-width: 710px;
@@ -810,7 +813,7 @@ footer {
   flex-shrink: 0;
 }
 .link-row h3 {
-  font-size: 1.8rem;
+  font-size: var(--card-title);
 }
 .link-row p {
   margin-top: 4px;
@@ -891,7 +894,7 @@ footer {
   box-shadow: 0 8px 30px #1c404909;
 }
 .gift-panel h2 {
-  font-size: 3rem;
+  font-size: var(--subheading);
 }
 .gift-panel fieldset {
   padding: 0;
@@ -900,7 +903,7 @@ footer {
 }
 .gift-panel legend,
 .field {
-  font-size: 0.93rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 .gift-panel legend {
@@ -989,7 +992,8 @@ footer {
   margin-bottom: 28px;
 }
 .gift-total {
-  font: 3.3rem var(--serif);
+  font: 600 var(--section-title) / 1.1 var(--display);
+  font-variant-numeric: tabular-nums;
   margin: 28px 0;
   color: var(--clay);
 }
@@ -1055,7 +1059,7 @@ footer {
     gap: 14px;
   }
   .header-inner nav a {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
   .hero-grid {
     gap: 4%;
@@ -1072,9 +1076,6 @@ footer {
   .giving .split {
     align-items: flex-start;
     flex-direction: column;
-  }
-  .hero-copy h1 {
-    font-size: clamp(4rem, 8.5vw, 6rem);
   }
 }
 @media (max-width: 800px) {
@@ -1116,9 +1117,6 @@ footer {
   .hero .btn {
     font-size: 0.85rem;
     padding: 0.75rem 0.8rem;
-  }
-  .hero-copy h1 {
-    font-size: clamp(3.8rem, 8.1vw, 5.5rem);
   }
   .photo-window {
     height: 300px;
@@ -1199,9 +1197,6 @@ footer {
   .hero-copy {
     padding: 0;
   }
-  .hero-copy h1 {
-    font-size: clamp(3.9rem, 13vw, 5.6rem);
-  }
   .hero-copy .kicker {
     margin-bottom: 15px;
   }
@@ -1227,13 +1222,13 @@ footer {
   }
   .hub-label {
     grid-column: 1/-1;
-    font-size: 0.66rem;
+    font-size: 0.76rem;
   }
   .hub-inner > a {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 5px;
-    font-size: 0.74rem;
+    font-size: 0.875rem;
     line-height: 1.18;
     padding-left: 8px;
   }
@@ -1260,11 +1255,11 @@ footer {
     padding: 13px 12px;
   }
   .card-body small {
-    font-size: 0.64rem;
+    font-size: 0.75rem;
     letter-spacing: 0.07em;
   }
   .card-body p {
-    font-size: 0.91rem;
+    font-size: 1rem;
   }
   .media-intro {
     min-height: 260px;
