@@ -1,0 +1,52 @@
+{
+  "education": {
+    "src": "/images/education.webp",
+    "alt": "Pupils writing in chalk on colourful slates, seen from above.",
+    "photographer": "Harshad Pendse",
+    "sourceUrl": "https://www.pexels.com/photo/children-learning-at-rural-school-in-india-35558791/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "illustrative": true,
+    "width": 1586,
+    "height": 1348
+  },
+  "meals": {
+    "src": "/images/meals.webp",
+    "alt": "A hand holding a steel tray of rice, chickpeas and curry.",
+    "photographer": "Anna Pou",
+    "sourceUrl": "https://www.pexels.com/photo/person-holding-stainless-steel-bowl-with-brown-beans-9345658/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "illustrative": true,
+    "width": 1600,
+    "height": 1560
+  },
+  "media": {
+    "src": "/images/media.webp",
+    "alt": "A video camera on a tripod in a blue-lit studio.",
+    "photographer": "Sinan KRIYA",
+    "sourceUrl": "https://www.pexels.com/photo/professional-video-camera-on-tripod-in-studio-setting-40399666/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "illustrative": true,
+    "width": 1600,
+    "height": 1066
+  },
+  "faith": {
+    "src": "/images/faith.webp",
+    "alt": "Hands holding rosary beads in prayer.",
+    "photographer": "ORBABZ",
+    "sourceUrl": "https://www.pexels.com/photo/close-up-of-hands-praying-with-rosary-beads-34338555/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "illustrative": true,
+    "width": 1067,
+    "height": 1600
+  },
+  "books": {
+    "src": "/images/books.webp",
+    "alt": "A stack of colourful children's books.",
+    "photographer": "Kaboompics",
+    "sourceUrl": "https://www.pexels.com/photo/close-up-of-a-pile-of-books-4887082/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "illustrative": true,
+    "width": 1600,
+    "height": 1066
+  }
+}

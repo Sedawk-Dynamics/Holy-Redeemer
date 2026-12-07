@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>HRF website · First review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #173d4f;
+        background: #faf8f2;
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1050px;
+        margin: auto;
+        padding: 40px 5% 72px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: clamp(38px, 7vw, 72px);
+        margin: 18px 0;
+      }
+      h2 {
+        font-size: 34px;
+        border-top: 1px solid #b6c3c2;
+        padding-top: 28px;
+        margin-top: 46px;
+      }
+      h3 {
+        font-size: 24px;
+      }
+      a {
+        color: #205c7b;
+      }
+      small {
+        color: #915135;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      .wire {
+        background: #fff;
+        border: 1px solid #9dadac;
+        border-radius: 8px;
+        padding: 12px;
+        display: grid;
+        gap: 7px;
+      }
+      .wire div,
+      .wire article {
+        border: 1px solid #bfc8c5;
+        padding: 10px;
+        background: #f2f1eb;
+      }
+      .wire section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .wire strong {
+        display: block;
+      }
+      .map {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .map section {
+        background: #eeeae0;
+        border-radius: 6px;
+        padding: 15px;
+      }
+      .map h3,
+      .map p {
+        margin: 0 0 6px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 12px 6px;
+        vertical-align: top;
+        border-bottom: 1px solid #d2d7d1;
+      }
+      code {
+        overflow-wrap: anywhere;
+        color: #744024;
+      }
+      button {
+        cursor: pointer;
+        padding: 8px 16px;
+        background: #173d4f;
+        border: 0;
+        color: white;
+        border-radius: 5px;
+      }
+      @media (max-width: 600px) {
+        main {
+          padding-inline: 5%;
+        }
+        .map,
+        .wire section {
+          grid-template-columns: 1fr;
+        }
+        table {
+          font-size: 14px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          font-size: 10pt;
+        }
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        button {
+          display: none;
+        }
+        h2 {
+          break-after: avoid;
+        }
+        tr,
+        article,
+        .wire,
+        .map section {
+          break-inside: avoid;
+        }
+        a {
+          color: inherit;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>HOLY REDEEMER FOUNDATION · 7 DECEMBER 2026</small>
+      <h1>Website first review</h1>
+      <p>
+        A Foundation-led homepage introduces the people served by HRF, with
+        short paths into charitable work, Catholic ministries and giving. Review
+        the <a href="/">homepage</a> and
+        <a href="/donate">donation preview</a> alongside the proposed structure
+        below.
+      </p>
+      <button type="button" onclick="window.print()">Print review</button>
+      <h2>Proposed sitemap</h2>
+      <div class="map">
+        <section>
+          <h3>Home</h3>
+          <p>
+            Mission, initiative carousel, ministry links, four programmes,
+            featured media, faith, newsletter and giving.
+          </p>
+        </section>
+        <section>
+          <h3>About</h3>
+          <p>
+            Who we are, team, Sanctus Redemptor partnership and contact. HRF
+            owns commissioned apps. The partner develops them and handles
+            commercial work for selected products.
+          </p>
+        </section>
+        <section>
+          <h3>Our Work</h3>
+          <p>
+            Individual pages for education and media training, Faith Champs,
+            books for children and St. Gerard’s Kitchen.
+          </p>
+        </section>
+        <section>
+          <h3>Watch &amp; Listen</h3>
+          <p>
+            Aging Gracefully, Heart to Heart Café, Holy Redeemer TV, Voice,
+            radio and podcasts, language channels and social accounts.
+          </p>
+        </section>
+        <section>
+          <h3>Faith</h3>
+          <p>
+            Mass broadcasts, Mass intentions, Prayer and faith formation. Reach
+            Faith from Home, Watch &amp; Listen and the footer.
+          </p>
+        </section>
+        <section>
+          <h3>Impact</h3>
+          <p>
+            Newsletter archive and original member accounts. Extend with
+            approved stories, dated figures and their sources.
+          </p>
+        </section>
+        <section>
+          <h3>Get Involved</h3>
+          <p>
+            Volunteer, school and parish partnerships, and newsletter requests
+            by email. Add subscriber registration when its consent process is
+            approved.
+          </p>
+        </section>
+        <section>
+          <h3>Donate</h3>
+          <p>
+            One-time and monthly choices, preset or custom amounts, gift purpose
+            and donor information.
+          </p>
+        </section>
+      </div>
+      <p>
+        <strong>Footer and service routes.</strong> Contact, policies, photo
+        credits, social channels and commercial publications. Continue serving
+        account, app and PDF routes through their existing hosts and services.
+      </p>
+      <h2>Homepage wireframe</h2>
+      <div class="wire">
+        <div>
+          <strong>Header</strong>Logo · About · Our Work · Watch &amp; Listen ·
+          Impact · Get Involved · Donate
+        </div>
+        <section>
+          <article>
+            <strong>Foundation identity</strong>Faith, nonprofit status and who
+            we serve. Explore our work or support the mission.
+          </article>
+          <article>
+            <strong>Featured initiative carousel</strong>Photograph, initiative
+            title, slide selector, previous/next and playback controls.
+          </article>
+        </section>
+        <div>
+          <strong>Ministry hub</strong>Direct entry to TV, Voice and Prayer.
+        </div>
+        <div>
+          <strong>Our work</strong>Four illustrated initiative cards lead to the
+          audience, activity and use of support.
+        </div>
+        <section>
+          <article>
+            <strong>Media</strong>Two shows organised by audience need.
+          </article>
+          <article>
+            <strong>Faith and impact</strong>Mass, prayer and the latest
+            Foundation newsletter.
+          </article>
+        </section>
+        <div>
+          <strong>Giving and footer</strong>Give once or monthly, contact,
+          publications, policies and partners.
+        </div>
+      </div>
+      <h2>Donation-page wireframe</h2>
+      <div class="wire">
+        <div>
+          <strong>Header</strong>Foundation identity and main navigation.
+        </div>
+        <section>
+          <article>
+            <strong>What a gift supports</strong>Education, books, meals and
+            community media, with a supporting photograph.
+          </article>
+          <article>
+            <strong>Gift selector</strong>One-time or monthly → ₹200 to ₹10,000
+            presets or a custom amount → optional programme preference → review
+            selection.
+          </article>
+        </section>
+        <div>
+          <strong>Review version</strong>Summarise frequency, amount and
+          purpose. An optional email enquiry goes through the donor’s own mail
+          app.
+        </div>
+        <div>
+          <strong>Approved checkout at launch</strong>Confirm eligibility,
+          collect required receipt details, hand off to HRF’s gateway, then show
+          the confirmed payment result. Issue receipts only after successful
+          payment confirmation.
+        </div>
+        <div>
+          <strong>Donor information</strong>Section 8 status, HRF contact and
+          approved receipt, refund and cancellation guidance. Mass offerings and
+          purchases have their own destinations.
+        </div>
+      </div>
+      <p>
+        On phones, the navigation collapses into a menu, the carousel follows
+        the introduction, and the donation form stacks below the giving
+        introduction. Shalom World’s giving reference informed the visible
+        frequency choice and explanation of what gifts support. HRF supplies its
+        own financial and eligibility terms.
+      </p>
+      <h2>What to keep and update</h2>
+      <p>
+        The current site provides working entry points for the media apps,
+        store, publications, accounts and donations. Keep those services
+        reachable while the main homepage shifts toward HRF’s charitable work.
+        The older site’s September newsletter and member accounts give the
+        Impact section a starting point. Link to originals while confirming
+        republication rights and removing duplicates. The legacy podcast listing
+        uses different show names; confirm the episode lists before linking
+        individual programmes.
+      </p>
+      <h2>Migration and redirect decisions</h2>
+      <p>
+        These are proposed production changes. Preview aliases demonstrate
+        selected journeys. The domain owner should apply permanent redirects
+        only after the corresponding replacement is accepted.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Existing page or service</th>
+            <th>Proposed action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Legacy homepage <code>hrf.theholyredeemer.com/</code></td>
+            <td>
+              Keep available during review. Carry approved testimonials and
+              newsletters into Impact before redirecting to the new main
+              homepage.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/about-us</code>, <code>/our-team</code>,
+              <code>/contact</code>
+            </td>
+            <td>
+              Redirect to About and its team section. Retain Contact. Confirm
+              team roles and image permissions.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/donate</code>, <code>/recurring-donations</code>,
+              <code>/donate200</code>, <code>/donate500</code>,
+              <code>/donate1000</code>, <code>/donate2000</code>,
+              <code>/donate5000</code>, <code>/donate10000</code>
+            </td>
+            <td>
+              Preserve Donate. Carry frequency via
+              <code>?frequency=monthly</code> and campaign amounts with their
+              monthly frequency, e.g.
+              <code>?frequency=monthly&amp;amount=500</code>. The current
+              amount-specific routes open a monthly checkout. Test printed QR
+              codes and verify legacy-domain campaign intent before applying
+              permanent redirects.
+            </td>
+          </tr>
+          <tr>
+            <td><code>/mass-intention</code> and its Zoho form</td>
+            <td>
+              Move navigation to <code>/faith/mass-intention</code>. Retain the
+              legacy request form and independently verify the offering and
+              confirmation flow.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/Radio</code>, <code>/kannada-radio</code>,
+              <code>/kannada</code>, <code>/tamil</code>, <code>/telugu</code>,
+              <code>/hindi</code>, <code>/podcast</code>
+            </td>
+            <td>
+              Migrate descriptions to Watch &amp; Listen. Link onward to the
+              radio and podcast libraries. Obtain language-specific deep links
+              for final redirects.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/chanel</code>, <code>/tv</code>, <code>/listen</code>,
+              <code>/prayer</code>, <code>/store</code>
+            </td>
+            <td>
+              Route the misspelled channel path to TV. Preserve the actual TV,
+              Voice, Prayer and store applications and their assets. Reserve
+              these paths ahead of the new frontend’s fallback.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/publications</code>,
+              <code>/publications/liguorian-magazine</code>,
+              <code>/liguorian-magazine</code>,
+              <code>/liguorian-subscription</code>
+            </td>
+            <td>
+              Keep the commercial publications hub. Retain magazine and
+              subscription services until equivalent purchase and fulfilment
+              flows are verified.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/privacy-policy</code>, <code>/terms-and-conditions</code>,
+              <code>/refund-policy</code>
+            </td>
+            <td>
+              Link to the current documents during review. Preserve their paths
+              and migrate the approved text and effective dates at cutover.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/login</code>, <code>/signup</code>,
+              <code>/mobile-login</code>, <code>/new-user</code>,
+              <code>/authorize-tv-login</code>
+            </td>
+            <td>
+              Keep the original service and paths. Test an actual TV approval
+              and mobile sign-in with HRF before launch.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/files/hrf-newsletter-2026-09.pdf</code>,
+              <code>/files/liguorian-international-2026-06-07.pdf</code>
+            </td>
+            <td>
+              Keep the exact public URLs. Both currently return PDF documents.
+              The legacy September PDF can redirect to the corresponding
+              verified issue.
+            </td>
+          </tr>
+          <tr>
+            <td>Zoho Billing, contribution forms and subscription links</td>
+            <td>
+              Inventory active mandates, receipt triggers, return URLs and
+              fulfilment. Test successful, failed, duplicate and cancelled
+              payments with HRF before replacing links.
+            </td>
+          </tr>
+          <tr>
+            <td><code>/coming-soon</code>, social links and WhatsApp</td>
+            <td>
+              Redirect the placeholder to Home. Use the supplied WhatsApp
+              Channel for updates. Confirm channel ownership and the intended
+              Facebook page before launch.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Content and assets needed from HRF</h2>
+      <ol>
+        <li>
+          <strong>Brand.</strong> Vector and horizontal logo lockups, the full
+          brand book, approved typefaces and any usage rules. This version uses
+          the supplied logo, palette and provisional editorial typography.
+        </li>
+        <li>
+          <strong>Programmes and people.</strong> Programme lead approval of the
+          four descriptions, paired with permission-cleared HRF photographs,
+          captions and short accounts. Please include guardian permission for
+          recognisable children. Supply approved team bios and portraits.
+        </li>
+        <li>
+          <strong>Ministries and impact.</strong> Programme artwork, episode or
+          playlist links, Mass schedule, radio language destinations, and
+          channel-owner confirmation. Supply the newsletter archive, dated
+          figures with sources and testimonial republication permissions.
+        </li>
+        <li>
+          <strong>Giving.</strong> Gateway and recurring mandate setup, receipt
+          requirements and payment confirmation rules, donor eligibility, refund
+          and cancellation wording, and any verified examples of what a specific
+          rupee amount funds.
+        </li>
+        <li>
+          <strong>Organisation and launch.</strong> Registration and approved
+          tax wording, current privacy and terms, partner-approved copy,
+          newsletter consent process, service ownership and cutover date.
+        </li>
+      </ol>
+      <h2>Decision points for review</h2>
+      <p>
+        Confirm how HRF wants to handle recurring receipts when a debit fails,
+        which donor categories can give, and when legacy donation links can
+        change. This version places Mass intentions under Faith. Gift selection
+        is fully interactive and ends with an enquiry. Programme photographs are
+        licensed illustrations; see the
+        <a href="/photo-credits">credit register</a>.
+      </p>
+      <h2>Sources reviewed</h2>
+      <p>
+        HRF’s supplied first-review draft dated 4 December 2026, logo and
+        palette. Current-site routes, navigation, contacts and document
+        destinations were checked against the public frontend. Additional
+        references include the legacy homepage, radio and podcast directories,
+        giving and Mass intention pages, and the giving design reference.
+      </p>
+      <ul>
+        <li><a href="https://theholyredeemer.org/">Current HRF site</a></li>
+        <li>
+          <a href="https://hrf.theholyredeemer.com/"
+            >Legacy HRF site and original testimonials</a
+          >
+        </li>
+        <li>
+          <a href="https://hrf.theholyredeemer.com/about-us">Legacy About</a> ·
+          <a href="https://hrf.theholyredeemer.com/Radio">Radio</a> ·
+          <a href="https://hrf.theholyredeemer.com/podcast">Podcasts</a>
+        </li>
+        <li>
+          <a href="https://fellowship.shalomworld.org/one-time-donation"
+            >Shalom World Fellowship giving reference</a
+          >
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
