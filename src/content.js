@@ -10,10 +10,17 @@ export const enquire = (subject, body = "") =>
   encodeURIComponent(body);
 export const newsletter = origin + "/files/hrf-newsletter-2026-09.pdf";
 export const social = {
+  Website: oldSite + "/",
   YouTube: "https://www.youtube.com/@theHolyRedeemer",
   Instagram: "https://www.instagram.com/theholyredeemerofficial/",
   Facebook: "https://www.facebook.com/rmc.bangalore",
-  WhatsApp: "https://whatsapp.com/channel/0029Vaogeul8PgsD7L2XpS0K",
+  "WhatsApp Channel": "https://whatsapp.com/channel/0029Vaogeul8PgsD7L2XpS0K",
+};
+export const phone = { label: "+91 76250 88500", href: "tel:+917625088500" };
+export const donateVideo = {
+  id: "h6zHUmT_V7w",
+  title: "Together, We Can Bring Hope Through Media",
+  channel: "Holy Redeemer – Redemptorist Media Center",
 };
 export const nav = [
   ["About", "/about"],

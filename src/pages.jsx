@@ -1,15 +1,12 @@
-import React, { useState } from "react";
-import { ArrowLeft, Check } from "lucide-react";
+import React from "react";
 import {
   channels,
   email,
   enquire,
-  initiatives,
   newsletter,
   oldSite,
   origin,
-  pathFor,
-  programmes,
+  phone,
   social,
 } from "./content";
 import {
@@ -401,7 +398,7 @@ export function Contact() {
             <a href={"mailto:" + email}>{email}</a>
           </p>
           <p>
-            <a href="tel:+917625088500">+91 76250 88500</a>
+            <a href={phone.href}>{phone.label}</a>
           </p>
         </div>
         <div>
@@ -473,228 +470,6 @@ export function Credits() {
           </article>
         ))}
       </div>
-    </>
-  );
-}
-
-const amounts = [200, 500, 1000, 2000, 5000, 10000];
-const format = (n) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(n);
-export function Donate() {
-  const params = new URLSearchParams(location.search);
-  const [monthly, setMonthly] = useState(params.get("frequency") === "monthly"),
-    [amount, setAmount] = useState(
-      amounts.includes(Number(params.get("amount")))
-        ? Number(params.get("amount"))
-        : 1000,
-    ),
-    [custom, setCustom] = useState(""),
-    [review, setReview] = useState(false);
-  const funds = [
-    ["general", "Where most needed"],
-    ...initiatives.map((i) => [i.slug, i.title]),
-    ["media", "Media programmes"],
-  ];
-  const [fund, setFund] = useState(
-    funds.some(([id]) => id === params.get("fund"))
-      ? params.get("fund")
-      : "general",
-  );
-  const value = amount === "custom" ? Number(custom) : amount,
-    frequency = monthly ? "Monthly" : "One-time",
-    purpose = funds.find(([key]) => key === fund)[1];
-  const support =
-    initiatives.find((i) => i.slug === fund)?.support ||
-    (fund === "media"
-      ? "Support helps bring educational video, audio and social content to different audiences."
-      : "Support can help HRF prepare meals, source books and bring learning opportunities to its communities.");
-  return (
-    <>
-      <div className="container giving-page">
-        <div className="giving-story">
-          <a className="breadcrumb" href="/">
-            Home
-          </a>
-          <Kicker>Donate to HRF</Kicker>
-          <h1>
-            Give with
-            <br />
-            <em>purpose.</em>
-          </h1>
-          <p>
-            Help Holy Redeemer Foundation bring books to schoolchildren, meals
-            to neighbours and education to learners.
-          </p>
-          <Photo id="meals" />
-          <p className="image-note">
-            Illustrative photography · <a href="/photo-credits">Credits</a>
-          </p>
-        </div>
-        <div className="gift-panel">
-          {review ? (
-            <div
-              className="gift-summary"
-              role="region"
-              aria-label="Your gift selection"
-            >
-              <button className="back" onClick={() => setReview(false)}>
-                <ArrowLeft size={16} /> Edit selection
-              </button>
-              <Kicker>Giving preview</Kicker>
-              <h2>Your gift selection</h2>
-              <p className="gift-total">{format(value)}</p>
-              <dl>
-                <div>
-                  <dt>Frequency</dt>
-                  <dd>{frequency}</dd>
-                </div>
-                <div>
-                  <dt>Purpose</dt>
-                  <dd>{purpose}</dd>
-                </div>
-              </dl>
-              <p>{support}</p>
-              <p className="notice">
-                No payment has been taken. Ask HRF about giving instructions,
-                eligibility and receipts using the email link below.
-              </p>
-              <Button
-                href={enquire(
-                  frequency + " gift enquiry",
-                  "I would like to ask about a " +
-                    frequency.toLowerCase() +
-                    " gift of " +
-                    format(value) +
-                    " for " +
-                    purpose +
-                    ". Please share the approved giving route and receipt information.",
-                )}
-                icon="mail"
-              >
-                Email the Foundation
-              </Button>
-            </div>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setReview(true);
-              }}
-            >
-              <Kicker>Support the mission</Kicker>
-              <h2>Choose your gift</h2>
-              <fieldset>
-                <legend>Giving frequency</legend>
-                <div className="segmented">
-                  {["One-time", "Monthly"].map((f, i) => (
-                    <button
-                      type="button"
-                      key={f}
-                      aria-pressed={monthly === Boolean(i)}
-                      onClick={() => setMonthly(Boolean(i))}
-                    >
-                      {monthly === Boolean(i) && <Check size={15} />} {f}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>Amount in Indian rupees</legend>
-                <div className="amounts">
-                  {amounts.map((n) => (
-                    <button
-                      type="button"
-                      aria-pressed={amount === n}
-                      onClick={() => setAmount(n)}
-                      key={n}
-                    >
-                      {format(n)}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  className="custom"
-                  type="button"
-                  aria-pressed={amount === "custom"}
-                  onClick={() => setAmount("custom")}
-                >
-                  Enter a custom amount
-                </button>
-                {amount === "custom" && (
-                  <label className="field">
-                    Custom amount (₹)
-                    <input
-                      autoFocus
-                      required
-                      type="number"
-                      min="0.01"
-                      step="0.01"
-                      inputMode="decimal"
-                      value={custom}
-                      onChange={(e) => setCustom(e.target.value)}
-                    />
-                  </label>
-                )}
-              </fieldset>
-              <label className="field">
-                What would you like to support?
-                <select value={fund} onChange={(e) => setFund(e.target.value)}>
-                  {funds.map(([k, l]) => (
-                    <option key={k} value={k}>
-                      {l}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <p className="fund-context">{support}</p>
-              <button className="btn primary wide" type="submit">
-                <Icon name="heart" size={17} />
-                Review gift selection
-              </button>
-              <small className="form-note">
-                First-review preview. Payment collection is pending HRF
-                approval.
-              </small>
-            </form>
-          )}
-        </div>
-      </div>
-      <section className="muted">
-        <div className="container section two-features">
-          <div>
-            <Kicker>Donor information</Kicker>
-            <h2>Before you give</h2>
-            <p>
-              HRF is a Section 8 charitable nonprofit. Contact the Foundation
-              for current donor eligibility, recurring gift arrangements and
-              receipt requirements.
-            </p>
-            <a className="text-link" href="/contact">
-              Contact the donor team
-            </a>
-          </div>
-          <div>
-            <h2>Policies &amp; other payments</h2>
-            <p>
-              <a href={origin + "/refund-policy"}>
-                Current refund and cancellation policy
-              </a>
-              <br />
-              <a href={origin + "/privacy-policy"}>Current privacy policy</a>
-            </p>
-            <p>
-              For product purchases, visit the{" "}
-              <a href="/publications">commercial store</a>. For a Mass
-              intention, visit the{" "}
-              <a href="/faith/mass-intention">Mass ministry</a>.
-            </p>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

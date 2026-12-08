@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "framer-motion";
+import "./style.css";
 import { initiatives, pathFor, programmes } from "./content";
 import { aliases, titles } from "./routes";
 import { Button, Header, Footer, Home, PageIntro } from "./ui";
@@ -17,9 +18,8 @@ import {
   Contact,
   Publications,
   Credits,
-  Donate,
 } from "./pages";
-import "./style.css";
+import { Donate } from "./donate";
 
 const path = location.pathname.replace(/\/+$/, "") || "/";
 const pages = {
