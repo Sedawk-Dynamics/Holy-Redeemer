@@ -10,6 +10,7 @@ export const titles = {
   "/about": "About",
   "/our-work": "Our Work",
   "/watch-listen": "Watch & Listen",
+  "/gallery": "Gallery",
   "/impact": "Impact",
   "/faith": "Catholic Faith",
   "/faith/mass-intention": "Mass intentions",

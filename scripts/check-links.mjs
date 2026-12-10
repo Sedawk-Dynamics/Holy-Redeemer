@@ -6,10 +6,11 @@
 //
 //   npm run check:links -- https://theholyredeemer.org
 //     Run this after switchover too. The service URLs must still answer from
-//     their own systems, not from this site. Every rebuilt page and legacy
-//     redirect must also answer on the given host.
+//     their own systems, not from this site. Every rebuilt page, legacy
+//     redirect and gallery video must also answer on the given host.
 import { monthlyPlans, services } from "../src/content.js";
 import { aliases, titles } from "../src/routes.js";
+import reels from "../src/gallery.json" with { type: "json" };
 
 const host = process.argv[2]?.replace(/\/+$/, "");
 const marker = 'content="Holy Redeemer Foundation site"';
@@ -75,6 +76,12 @@ if (host) {
       })(),
     );
   }
+  for (const file of reels.flatMap((r) => [r.video, r.poster]))
+    jobs.push(
+      check("gallery: " + file.split("/").pop(), host + file, (r) =>
+        /^(video|image)\//.test(r.type) ? "" : "not a video or image: " + r.type,
+      ),
+    );
 }
 
 await Promise.all(jobs);

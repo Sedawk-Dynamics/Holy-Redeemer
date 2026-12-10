@@ -1,0 +1,47 @@
+[
+  {
+    "title": "St. Gerard’s Kitchen",
+    "caption": "Demo reel made from an illustrative photo. HRF’s own reel from St. Gerard’s Kitchen will replace it.",
+    "date": "",
+    "instagram": "",
+    "video": "/media/gallery/demo-st-gerards-kitchen.mp4",
+    "poster": "/media/gallery/demo-st-gerards-kitchen.webp",
+    "demo": true
+  },
+  {
+    "title": "Books for children",
+    "caption": "Demo reel made from an illustrative photo. HRF’s own reel from book distribution in schools will replace it.",
+    "date": "",
+    "instagram": "",
+    "video": "/media/gallery/demo-books-for-children.mp4",
+    "poster": "/media/gallery/demo-books-for-children.webp",
+    "demo": true
+  },
+  {
+    "title": "Faith Champs",
+    "caption": "Demo reel made from an illustrative photo. HRF’s own reel from Faith Champs will replace it.",
+    "date": "",
+    "instagram": "",
+    "video": "/media/gallery/demo-faith-champs.mp4",
+    "poster": "/media/gallery/demo-faith-champs.webp",
+    "demo": true
+  },
+  {
+    "title": "Education & media training",
+    "caption": "Demo reel made from an illustrative photo. HRF’s own reel from education and media training will replace it.",
+    "date": "",
+    "instagram": "",
+    "video": "/media/gallery/demo-education-and-media-training.mp4",
+    "poster": "/media/gallery/demo-education-and-media-training.webp",
+    "demo": true
+  },
+  {
+    "title": "Media programmes",
+    "caption": "Demo reel made from an illustrative photo. HRF’s own reel from HRF’s media programmes will replace it.",
+    "date": "",
+    "instagram": "",
+    "video": "/media/gallery/demo-media-programmes.mp4",
+    "poster": "/media/gallery/demo-media-programmes.webp",
+    "demo": true
+  }
+]

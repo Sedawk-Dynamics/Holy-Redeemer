@@ -59,6 +59,7 @@ export const nav = [
   ["About", "/about"],
   ["Our Work", "/our-work"],
   ["Watch & Listen", "/watch-listen"],
+  ["Gallery", "/gallery"],
   ["Impact", "/impact"],
   ["Get Involved", "/get-involved"],
 ];

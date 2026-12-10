@@ -7,7 +7,8 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build && node scripts/routes.mjs",
     "preview": "vite preview --host 127.0.0.1",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "gallery:add": "node scripts/gallery.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.1",

@@ -20,6 +20,7 @@ import {
   Credits,
 } from "./pages";
 import { Donate } from "./donate";
+import { Gallery } from "./gallery";
 
 const path = location.pathname.replace(/\/+$/, "") || "/";
 const pages = {
@@ -27,6 +28,7 @@ const pages = {
   "/our-work": Work,
   "/about": About,
   "/watch-listen": Watch,
+  "/gallery": Gallery,
   "/faith": Faith,
   "/faith/mass-intention": Mass,
   "/impact": Impact,

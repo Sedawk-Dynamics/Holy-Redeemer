@@ -1010,13 +1010,16 @@ footer {
     width: 92%;
   }
   .header-inner {
-    gap: 18px;
-  }
-  .header-inner nav {
     gap: 14px;
   }
+  .header-inner nav {
+    gap: 12px;
+  }
   .header-inner nav a {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+  }
+  .nav-buttons .btn {
+    padding: 0.62rem 0.95rem;
   }
   .hero-grid {
     gap: 4%;
