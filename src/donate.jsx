@@ -29,9 +29,9 @@ import {
   email,
   enquire,
   initiatives,
-  origin,
   pathFor,
   phone,
+  services,
   social,
 } from "./content";
 import { Icon, Kicker, Photo, SectionTitle } from "./ui";
@@ -187,9 +187,8 @@ export function Donate() {
               Together, we can carry <em>hope further.</em>
             </h1>
             <p>
-              Your gift helps Holy Redeemer Foundation bring books to
-              schoolchildren, meals to neighbours, media training to learners
-              and faith-filled programmes to families.
+              Your gift brings books to schoolchildren, meals to neighbours and
+              faith-filled media to families.
             </p>
             <ul className="dn-trust">
               <li>
@@ -915,7 +914,6 @@ function ShareButtons() {
 }
 
 const socialIcons = {
-  Website: Globe,
   YouTube: Youtube,
   Instagram: Instagram,
   Facebook: Facebook,
@@ -1000,13 +998,19 @@ const faqs = [
     </p>,
   ],
   [
-    "What about Mass intentions or store purchases?",
+    "Are store purchases and subscriptions donations?",
     <p>
-      These have their own pages: request a{" "}
-      <a href="/faith/mass-intention">Mass intention</a>, or visit the{" "}
-      <a href="/publications">commercial store</a> for publications. See the{" "}
-      <a href={origin + "/refund-policy"}>refund and cancellation policy</a>{" "}
-      and <a href={origin + "/privacy-policy"}>privacy policy</a>.
+      No. Store purchases and magazine subscriptions are sales handled by
+      Sanctus Redemptor Private Limited, not gifts to HRF. See{" "}
+      <a href="/publications">Publications &amp; store</a>.
+    </p>,
+  ],
+  [
+    "How do I request a Mass intention?",
+    <p>
+      Use the <a href="/faith/mass-intention">Mass intention</a> page. See also
+      the <a href={services.refunds}>refund and cancellation policy</a> and{" "}
+      <a href={services.privacy}>privacy policy</a>.
     </p>,
   ],
 ];

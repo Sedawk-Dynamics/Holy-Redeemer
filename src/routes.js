@@ -1,4 +1,10 @@
-import { initiatives, pathFor, programmes } from "./content.js";
+import {
+  initiatives,
+  monthlyPlans,
+  pathFor,
+  programmes,
+  services,
+} from "./content.js";
 export const titles = {
   "/": "Home",
   "/about": "About",
@@ -26,6 +32,7 @@ export const aliases = {
   "/coming-soon": "/",
   "/recurring-donations": "/donate?frequency=monthly",
   "/Radio": "/watch-listen#radio",
+  "/radio": "/watch-listen#radio",
   "/kannada-radio": "/watch-listen#radio",
   "/podcast": "/watch-listen#radio",
   ...Object.fromEntries(
@@ -34,11 +41,10 @@ export const aliases = {
       "/watch-listen#radio",
     ]),
   ),
-  "/chanel": "https://theholyredeemer.org/tv",
+  "/chanel": services.tv,
+  // Printed QR codes and campaigns use these. Keep sending them to the same
+  // Zoho monthly checkout they reach today.
   ...Object.fromEntries(
-    [200, 500, 1000, 2000, 5000, 10000].map((n) => [
-      "/donate" + n,
-      "/donate?frequency=monthly&amount=" + n,
-    ]),
+    monthlyPlans.map((n) => ["/donate" + n, services.monthlyCheckout(n)]),
   ),
 };

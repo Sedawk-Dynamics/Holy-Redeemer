@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build && node scripts/routes.mjs",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource-variable/source-sans-3": "^5.3.2",
     "framer-motion": "^12.23.0",
     "lucide-react": "^0.468.0",

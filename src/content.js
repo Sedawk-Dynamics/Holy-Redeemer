@@ -8,9 +8,42 @@ export const enquire = (subject, body = "") =>
   encodeURIComponent(subject) +
   "&body=" +
   encodeURIComponent(body);
-export const newsletter = origin + "/files/hrf-newsletter-2026-09.pdf";
+const zohoBilling =
+  "https://billing.zohosecure.in/subscribe/d203f1fbda51b58d486c1f55cedccb8023ace53fdbde860edbde1ccf1c7a189d";
+// Working services that stay on their current systems (DBTS and Zoho) when
+// theholyredeemer.org becomes the main entrance. Apps, QR codes and printed
+// material point at these exact URLs, so keep them unchanged at switchover.
+// scripts/check-links.mjs tests every entry.
+export const services = {
+  tv: origin + "/tv",
+  voice: origin + "/listen/",
+  radio: origin + "/listen/radio",
+  podcasts: origin + "/listen/podcast",
+  prayer: origin + "/prayer/",
+  store: origin + "/store/",
+  subscription: origin + "/liguorian-subscription",
+  magazine: origin + "/files/liguorian-international-2026-06-07.pdf",
+  newsletter: origin + "/files/hrf-newsletter-2026-09.pdf",
+  privacy: origin + "/privacy-policy",
+  terms: origin + "/terms-and-conditions",
+  refunds: origin + "/refund-policy",
+  massIntention: oldSite + "/mass-intention",
+  // Not linked from the new pages, but apps and existing links rely on them.
+  signIn: origin + "/login",
+  signUp: origin + "/signup",
+  mobileSignIn: origin + "/mobile-login",
+  newUser: origin + "/new-user",
+  tvApproval: origin + "/authorize-tv-login",
+  magazinePage: origin + "/liguorian-magazine",
+  magazinePublicationPage: origin + "/publications/liguorian-magazine",
+  oneTimeGifts:
+    "https://forms.zohopublic.in/info381/form/ContributionsHRF/formperma/PSxMQg0nAwy8EaaVqHGwFAv5IXta2-O9WcN7J7LASjo",
+  // Monthly plans DON200 to DON10000, used by the legacy /donate200 links.
+  monthlyCheckout: (amount) => zohoBilling + "/DON" + amount,
+};
+export const monthlyPlans = [200, 500, 1000, 2000, 5000, 10000];
+export const newsletter = services.newsletter;
 export const social = {
-  Website: oldSite + "/",
   YouTube: "https://www.youtube.com/@theHolyRedeemer",
   Instagram: "https://www.instagram.com/theholyredeemerofficial/",
   Facebook: "https://www.facebook.com/rmc.bangalore",
@@ -87,14 +120,14 @@ export const programmes = [
     title: "Aging Gracefully",
     audience: "For older adults",
     description:
-      "A talk show for older adults navigating a new stage of life, with space to reflect on changing roles, relationships and the years ahead.",
+      "A talk show for older adults on changing roles, relationships and the years ahead.",
   },
   {
     slug: "heart-to-heart-cafe",
     title: "Heart to Heart Café",
     audience: "For young people",
     description:
-      "A conversation space where young people can explore questions about identity, purpose, relationships and the choices in front of them.",
+      "Young people talk through identity, purpose, relationships and the choices ahead.",
   },
 ];
 export const channels = [
@@ -102,19 +135,22 @@ export const channels = [
     title: "Holy Redeemer TV",
     icon: "tv",
     text: "Watch programmes and faith-filled video on demand.",
-    url: origin + "/tv",
+    url: services.tv,
+    service: "the TV app",
   },
   {
     title: "Holy Redeemer Voice",
     icon: "audio",
     text: "Listen to talks, devotional audio and conversations.",
-    url: origin + "/listen/",
+    url: services.voice,
+    service: "the audio app",
   },
   {
     title: "Holy Redeemer Prayer",
     icon: "faith",
     text: "Find a space for prayer and share a prayer request.",
-    url: origin + "/prayer/",
+    url: services.prayer,
+    service: "the prayer app",
   },
 ];
 export const pathFor = (item) => "/our-work/" + item.slug;

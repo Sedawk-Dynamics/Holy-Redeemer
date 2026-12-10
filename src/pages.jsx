@@ -1,12 +1,14 @@
 import React from "react";
+import { motion } from "framer-motion";
 import {
   channels,
   email,
   enquire,
+  initiatives,
   newsletter,
-  oldSite,
-  origin,
+  pathFor,
   phone,
+  services,
   social,
 } from "./content";
 import {
@@ -20,15 +22,31 @@ import {
   ProgrammeLinks,
   SectionTitle,
   WorkGrid,
+  useScrollMotion,
 } from "./ui";
 import photos from "./photos.json";
+
+function PhotoBanner({ id }) {
+  const { reveal, settle } = useScrollMotion();
+  return (
+    <motion.div className="photo-banner" {...reveal()}>
+      <motion.div className="photo-banner-inner" {...settle}>
+        <Photo id={id} loading="eager" />
+      </motion.div>
+      {photos[id].illustrative && (
+        <a className="image-label" href="/photo-credits">
+          <span /> Illustrative photo
+        </a>
+      )}
+    </motion.div>
+  );
+}
 
 export function Work() {
   return (
     <>
       <PageIntro eye="Our work" title="Faith put into practice.">
-        Meet the people and purposes at the heart of our four charitable
-        initiatives.
+        Four charitable initiatives, and the people at their heart.
       </PageIntro>
       <div className="section container">
         <WorkGrid />
@@ -38,129 +56,163 @@ export function Work() {
   );
 }
 export function Initiative({ item }) {
+  const { reveal } = useScrollMotion();
   return (
     <>
       <PageIntro eye={item.category} title={item.title}>
         {item.intro}
       </PageIntro>
-      <section className="section container detail-grid">
-        <Photo id={item.image} />
-        <div className="prose">
-          <h2>Who it serves</h2>
-          <p>{item.people}</p>
-          <h2>What support makes possible</h2>
-          <p>{item.support}</p>
-          <div className="actions">
-            <Button href={"/donate?fund=" + item.slug} icon="heart">
-              Support this work
-            </Button>
-            <a href="/our-work" className="text-link">
-              All initiatives
-            </a>
-          </div>
+      <section className="container initiative">
+        <PhotoBanner id={item.image} />
+        <div className="initiative-facts">
+          <motion.div {...reveal(0)}>
+            <Icon name="serve" />
+            <h2>Who it serves</h2>
+            <p>{item.people}</p>
+          </motion.div>
+          <motion.div {...reveal(1)}>
+            <Icon name="heart" />
+            <h2>What support makes possible</h2>
+            <p>{item.support}</p>
+          </motion.div>
+        </div>
+        <div className="actions">
+          <Button href={"/donate?fund=" + item.slug} icon="heart">
+            Support this work
+          </Button>
+          <a href="/our-work" className="text-link">
+            All initiatives
+          </a>
         </div>
       </section>
     </>
   );
 }
 export function About() {
+  const { reveal } = useScrollMotion();
+  const areas = [
+    ...initiatives.map((i) => [i.title, pathFor(i), i.icon]),
+    ["Media programmes", "/watch-listen", "tv"],
+    ["Mass & prayer", "/faith", "faith"],
+  ];
   return (
     <>
       <PageIntro
         eye="About the Foundation"
         title="Faith in the service of people."
       >
-        Holy Redeemer Foundation is a Section 8 charitable nonprofit rooted in
-        Catholic and Christian values.
+        A Section 8 charitable nonprofit rooted in Catholic and Christian
+        values.
       </PageIntro>
-      <section className="section container detail-grid">
-        <Photo id="education" />
+      <section className="section container about-grid">
         <div className="prose">
           <Kicker>Who we are</Kicker>
           <h2>The Foundation’s work</h2>
           <p>
             HRF serves children, learners and communities through education,
-            media training, book distribution and meals. Our Catholic ministries
-            give people a way to take part in Mass, pray and learn about their
-            faith.
+            media training, books and meals. Its Catholic ministries help people
+            take part in Mass, pray and grow in faith.
           </p>
           <p>
-            Our media work grew out of the Redemptorist Province of Bangalore’s
-            ministry of communication. Today, video, audio and social programmes
-            make those conversations accessible across generations.
+            The media work grew from the Redemptorist Province of Bangalore’s
+            ministry of communication.
           </p>
-          <a className="text-link" href="/our-work">
-            Explore our work
-          </a>
         </div>
+        <ul className="area-grid" aria-label="What we do">
+          {areas.map(([title, href, icon], n) => (
+            <motion.li key={href} {...reveal(n)}>
+              <a href={href}>
+                <Icon name={icon} size={26} />
+                <span>{title}</span>
+              </a>
+            </motion.li>
+          ))}
+        </ul>
       </section>
       <section className="muted">
-        <div className="container section prose narrow" id="partners">
-          <Kicker>Our partners</Kicker>
-          <h2>Working with Sanctus Redemptor</h2>
-          <p>
-            Holy Redeemer Foundation leads the charitable, educational and
-            nonprofit work. HRF commissions and owns its apps. Sanctus Redemptor
-            Private Limited develops them for the Foundation as a client, just
-            as it serves Liguori.
+        <div className="container section" id="partners">
+          <SectionTitle
+            eye="Our partners"
+            title="Working with Sanctus Redemptor."
+          />
+          <div className="roles">
+            <motion.div {...reveal(0)}>
+              <h3>Holy Redeemer Foundation</h3>
+              <ul>
+                <li>Charitable programmes and donations</li>
+                <li>Editorial and production work on Liguorian International</li>
+                <li>Commissions and owns its apps</li>
+              </ul>
+            </motion.div>
+            <motion.div {...reveal(1)}>
+              <h3>Sanctus Redemptor Private Limited</h3>
+              <ul>
+                <li>Sales and marketing, including Liguorian International</li>
+                <li>Store purchases and subscriptions</li>
+                <li>Develops HRF’s apps as a client service</li>
+              </ul>
+            </motion.div>
+          </div>
+          <p className="roles-note">
+            Purchases are not donations. Gifts to the Foundation are made on the{" "}
+            <a href="/donate">Donate page</a>.
           </p>
-          <p>
-            For some products HRF helped conceive or create, Sanctus Redemptor
-            handles publishing, marketing and sales. Purchases go through the
-            commercial store. Charitable gifts go to the Foundation.
-          </p>
-          <a className="text-link" href="/publications">
-            Publications &amp; commercial store
-          </a>
         </div>
       </section>
       <section className="container section two-features">
-        <div id="team">
+        <motion.div id="team" {...reveal(0)}>
           <h2>Our team</h2>
           <p>
-            For introductions to the people responsible for education, media or
-            community work, contact the Foundation in Bengaluru.
+            For introductions to the education, media or community teams,
+            contact the Foundation.
           </p>
           <a className="text-link" href="/contact">
             Contact HRF
           </a>
-        </div>
-        <div>
+        </motion.div>
+        <motion.div {...reveal(1)}>
           <h2>Work alongside us</h2>
-          <p>
-            Schools, parishes, organisations and volunteers can bring their
-            experience to the Foundation’s work.
-          </p>
+          <p>Schools, parishes, organisations and volunteers are welcome.</p>
           <a className="text-link" href="/get-involved">
             Get involved
           </a>
-        </div>
+        </motion.div>
       </section>
     </>
   );
 }
 export function Watch() {
+  const { reveal, settle } = useScrollMotion();
   return (
     <>
       <PageIntro eye="Watch & listen" title="Conversations with purpose.">
-        Our video, audio and social programmes offer older adults, young people
-        and families a place to learn and reflect.
+        Video, audio and social programmes for older adults, young people and
+        families.
       </PageIntro>
       <div className="container section media-layout">
-        <div className="media-intro">
-          <Photo id="media" />
+        <motion.div className="media-intro" {...reveal()}>
+          <motion.div className="media-photo" {...settle}>
+            <Photo id="media" />
+          </motion.div>
           <div>
             <Kicker>Our programmes</Kicker>
             <h2>Stories across generations.</h2>
           </div>
-        </div>
+        </motion.div>
         <ProgrammeLinks />
       </div>
       <div className="muted">
         <section className="container section">
           <SectionTitle eye="Ministry hub" title="Find your channel." />
-          {channels.map((c) => (
-            <LinkRow key={c.url} href={c.url} title={c.title} icon={c.icon}>
+          {channels.map((c, n) => (
+            <LinkRow
+              key={c.url}
+              href={c.url}
+              title={c.title}
+              icon={c.icon}
+              service={c.service}
+              index={n}
+            >
               {c.text}
             </LinkRow>
           ))}
@@ -168,29 +220,30 @@ export function Watch() {
             href="/faith"
             title="Mass, prayer & faith formation"
             icon="faith"
+            index={3}
           >
             Explore the Foundation’s Catholic offerings.
           </LinkRow>
         </section>
       </div>
       <section className="container section two-features">
-        <div id="radio">
+        <motion.div id="radio" {...reveal(0)}>
           <Kicker>Audio ministries</Kicker>
           <h2>Radio &amp; podcasts</h2>
           <p>
-            Listen to Holy Redeemer Radio in Kannada, Tamil, Telugu and Hindi.
-            Explore homilies and talk shows in the podcast library.
+            Holy Redeemer Radio in Kannada, Tamil, Telugu and Hindi, plus
+            homilies and talk shows.
           </p>
           <div className="actions">
-            <a href={origin + "/listen/radio"} className="text-link">
-              Open radio
+            <a href={services.radio} className="text-link">
+              Open the radio player
             </a>
-            <a href={origin + "/listen/podcast"} className="text-link">
-              Browse podcasts
+            <a href={services.podcasts} className="text-link">
+              Browse the podcast library
             </a>
           </div>
-        </div>
-        <div>
+        </motion.div>
+        <motion.div {...reveal(1)}>
           <Kicker>Social channels</Kicker>
           <h2>Follow the conversation</h2>
           <div className="link-chips">
@@ -200,7 +253,7 @@ export function Watch() {
               </a>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
     </>
   );
@@ -216,8 +269,8 @@ export function Programme({ item }) {
         <div className="prose">
           <h2>Find the programme</h2>
           <p>
-            Look for {item.title} on the Foundation’s YouTube channel, or
-            explore the Holy Redeemer audio library.
+            Watch {item.title} on the Holy Redeemer YouTube channel, or listen
+            in the podcast library.
           </p>
           <div className="actions">
             <Button
@@ -230,7 +283,7 @@ export function Programme({ item }) {
             >
               Find on YouTube
             </Button>
-            <a href={origin + "/listen/podcast"} className="text-link">
+            <a href={services.podcasts} className="text-link">
               Podcast library
             </a>
           </div>
@@ -243,8 +296,8 @@ export function Faith() {
   return (
     <>
       <PageIntro eye="Catholic faith" title="A place for prayer.">
-        Take part in Mass, bring an intention to prayer and explore the Catholic
-        faith at home or at school.
+        Take part in Mass, bring an intention to prayer and explore the faith at
+        home or at school.
       </PageIntro>
       <section className="container section detail-grid">
         <Photo id="faith" />
@@ -253,13 +306,16 @@ export function Faith() {
             href={social.YouTube + "/streams"}
             title="Mass broadcasts"
             icon="tv"
+            service="YouTube"
           >
-            Visit the Foundation’s livestream and recent broadcasts.
+            Watch the livestream and recent broadcasts.
           </LinkRow>
           <LinkRow
-            href={origin + "/prayer/"}
+            href={services.prayer}
             title="Prayer & prayer requests"
             icon="faith"
+            service="the prayer app"
+            index={1}
           >
             Open Holy Redeemer Prayer.
           </LinkRow>
@@ -267,13 +323,15 @@ export function Faith() {
             href="/faith/mass-intention"
             title="Request a Mass intention"
             icon="heart"
+            index={2}
           >
-            Arrange an intention through the existing ministry.
+            Arrange an intention through the Mass ministry.
           </LinkRow>
           <LinkRow
             href="/our-work/faith-champs"
             title="Faith formation for children"
             icon="book"
+            index={3}
           >
             Discover Faith Champs for schoolchildren.
           </LinkRow>
@@ -286,98 +344,96 @@ export function Mass() {
   return (
     <>
       <PageIntro eye="Catholic faith" title="Mass intentions.">
-        Bring an intention for a person or community to the Foundation’s Mass
-        ministry.
+        Bring an intention for a person or community to the Mass ministry.
       </PageIntro>
       <section className="container section prose narrow">
         <h2>Make a request</h2>
         <p>
-          Use HRF’s existing Mass intention page to provide the details of your
-          request. The ministry manages any offering associated with the
-          intention.
+          Requests use HRF’s Mass intention form, which also handles any
+          offering.
         </p>
-        <Button href={oldSite + "/mass-intention"} icon="faith">
-          Open Mass intention request
+        <Button href={services.massIntention} icon="faith">
+          Open the Mass intention form
         </Button>
       </section>
     </>
   );
 }
 export function Impact() {
+  const { reveal } = useScrollMotion();
   return (
     <>
       <PageIntro eye="Impact" title="From the Foundation.">
-        Read the Foundation’s own account of its work and ministry in the Holy
-        Redeemer newsletter.
+        The Foundation’s own account of its work, in the Holy Redeemer
+        newsletter.
       </PageIntro>
       <section className="container section two-features" id="newsletters">
-        <div>
+        <motion.div {...reveal(0)}>
           <Kicker>Newsletter archive</Kicker>
           <h2>September 2026</h2>
-          <p>
-            Open the full issue of the Holy Redeemer newsletter for community
-            news, reflections and features.
-          </p>
+          <p>Community news, reflections and features.</p>
           <Button href={newsletter} icon="file">
             Read the newsletter (PDF)
           </Button>
-        </div>
-        <div>
+        </motion.div>
+        <motion.div {...reveal(1)}>
           <Kicker>Community voices</Kicker>
-          <h2>In members’ words</h2>
+          <h2>Share your story</h2>
           <p>
-            On the earlier HRF website, members share how televised Mass and
-            faith programmes fit into daily life, including times when they
-            cannot travel to church.
+            Has a Mass broadcast or an HRF programme been part of your life?
+            Tell the Foundation.
           </p>
-          <a className="text-link" href={oldSite + "/"}>
-            Read the original testimonials
+          <a
+            className="text-link"
+            href={enquire("My story for Holy Redeemer Foundation")}
+          >
+            Email your story
           </a>
-        </div>
+        </motion.div>
       </section>
       <GivingBand />
     </>
   );
 }
 export function Involved() {
+  const { reveal } = useScrollMotion();
   return (
     <>
       <PageIntro eye="Get involved" title="Bring your gifts to the work.">
-        Share your time, connect your school or parish, or stay in touch with
-        the Foundation.
+        Share your time, connect your school or parish, or stay in touch.
       </PageIntro>
       <section className="container section columns">
         {[
           [
             "Volunteer",
-            "Offer your teaching, writing, production or community-service skills. Tell us what you enjoy doing and when you can help.",
+            "Teaching, writing, production or community service: tell us how you can help.",
             "Enquire about volunteering",
             "Volunteering with Holy Redeemer Foundation",
             "serve",
           ],
           [
             "Partner with HRF",
-            "If you represent a school, parish or organisation, introduce your community and the work you would like to explore together.",
+            "Schools, parishes and organisations: introduce your community.",
             "Discuss a partnership",
             "Partnership enquiry",
             "globe",
           ],
           [
             "Receive the newsletter",
-            "Email the Foundation to request newsletter updates. You can also read the latest available issue online.",
+            "Ask for updates by email, or read the latest issue online.",
             "Request newsletter updates",
             "Please send me HRF newsletter updates",
             "mail",
           ],
-        ].map(([title, desc, cta, subject, icon]) => (
-          <article className="feature-card" key={title}>
+        ].map(([title, desc, cta, subject, icon], n) => (
+          <motion.article className="feature-card" key={title} {...reveal(n)}>
             <Icon name={icon} />
             <h2>{title}</h2>
             <p>{desc}</p>
             <a className="text-link" href={enquire(subject)}>
               {cta}
             </a>
-          </article>
+          </motion.article>
         ))}
       </section>
       <GivingBand />
@@ -388,8 +444,7 @@ export function Contact() {
   return (
     <>
       <PageIntro eye="Contact" title="Talk to the Foundation.">
-        Reach the HRF team in Bengaluru for programme, volunteering and donor
-        enquiries.
+        Programme, volunteering and donor enquiries, in Bengaluru.
       </PageIntro>
       <section className="container section two-features">
         <div>
@@ -416,37 +471,69 @@ export function Contact() {
   );
 }
 export function Publications() {
+  const { reveal } = useScrollMotion();
   return (
     <>
-      <PageIntro
-        eye="Publications & commercial store"
-        title="Books and publications."
-      >
-        Browse publications and subscription options. Orders and payments for
-        purchases go through the commercial service.
+      <PageIntro eye="Publications & store" title="Books and publications.">
+        Liguorian International and the Holy Redeemer Store.
       </PageIntro>
-      <div className="section container narrow">
-        <LinkRow href={origin + "/store/"} title="Commercial store" icon="book">
-          Browse products and purchases.
-        </LinkRow>
-        <LinkRow
-          href={origin + "/files/liguorian-international-2026-06-07.pdf"}
-          title="Liguorian International"
-          icon="file"
-        >
-          Read the June–July 2026 digital edition (PDF).
-        </LinkRow>
-        <LinkRow
-          href={origin + "/liguorian-subscription"}
-          title="Magazine subscription"
-          icon="book"
-        >
-          Open the existing commercial subscription service.
-        </LinkRow>
-        <LinkRow href="/donate" title="Charitable giving" icon="heart">
-          Support the work of Holy Redeemer Foundation.
-        </LinkRow>
-      </div>
+      <section className="container section pub-grid">
+        <motion.div className="pub-block" {...reveal(0)}>
+          <Kicker>HRF’s contribution</Kicker>
+          <h2>Liguorian International</h2>
+          <p>
+            Holy Redeemer Foundation contributes the editorial and production
+            work behind the magazine.
+          </p>
+          <LinkRow
+            href={services.magazine}
+            title="June–July 2026 edition"
+            icon="file"
+            service="a PDF"
+            still
+          >
+            Read the digital edition.
+          </LinkRow>
+        </motion.div>
+        <motion.div className="pub-block" {...reveal(1)}>
+          <Kicker>Sales &amp; marketing</Kicker>
+          <h2>Buy or subscribe</h2>
+          <p>
+            Sales, subscriptions and marketing are handled by Sanctus Redemptor
+            Private Limited. Purchases are not donations.
+          </p>
+          <LinkRow
+            href={services.subscription}
+            title="Magazine subscription"
+            icon="book"
+            service="the subscription service"
+            still
+          >
+            Subscribe to Liguorian International.
+          </LinkRow>
+          <LinkRow
+            href={services.store}
+            title="Holy Redeemer Store"
+            icon="book"
+            service="store checkout"
+            still
+          >
+            Browse books and products.
+          </LinkRow>
+        </motion.div>
+      </section>
+      <section className="muted">
+        <div className="container section pub-give">
+          <div>
+            <Kicker>Giving is separate</Kicker>
+            <h2>Support the Foundation.</h2>
+            <p>Donations fund HRF’s charitable work, apart from any purchase.</p>
+          </div>
+          <Button href="/donate" icon="heart">
+            Donate to HRF
+          </Button>
+        </div>
+      </section>
     </>
   );
 }
@@ -454,8 +541,8 @@ export function Credits() {
   return (
     <>
       <PageIntro eye="Photography" title="Photo credits.">
-        These licensed photographs illustrate the themes of the first review.
-        HRF programme photography will follow once permissions are confirmed.
+        Licensed photographs used as illustrations until HRF’s own programme
+        photography replaces them.
       </PageIntro>
       <div className="container section credits">
         {Object.entries(photos).map(([k, p]) => (

@@ -22,15 +22,16 @@ import {
   ExternalLink,
   Sun,
   FileText,
+  ArrowUpRight,
 } from "lucide-react";
 import {
   channels,
   enquire,
   initiatives,
   nav,
-  origin,
   pathFor,
   programmes,
+  services,
   social,
   newsletter,
 } from "./content";
@@ -56,12 +57,52 @@ export function Icon({ name, size = 21, ...props }) {
   return <Item size={size} strokeWidth={1.6} aria-hidden="true" {...props} />;
 }
 export function Kicker({ children }) {
-  return (
-    <p className="kicker">
-      <span aria-hidden="true" />
-      {children}
-    </p>
-  );
+  return <p className="kicker">{children}</p>;
+}
+
+// Scroll movement for stories and cards. Smaller and unstaggered on phones,
+// and switched off entirely when the visitor asks for reduced motion.
+const smallScreen = "(max-width: 700px)";
+function useSmallScreen() {
+  const [small, setSmall] = useState(() => matchMedia(smallScreen).matches);
+  useEffect(() => {
+    const query = matchMedia(smallScreen);
+    const update = () => setSmall(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return small;
+}
+const ease = [0.22, 1, 0.36, 1];
+export function useScrollMotion() {
+  const reduce = useReducedMotion();
+  const small = useSmallScreen();
+  const off = reduce;
+  return {
+    reveal: (index = 0) =>
+      off
+        ? {}
+        : {
+            initial: { opacity: 0, y: small ? 14 : 34 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: small ? 0.1 : 0.2 },
+            transition: {
+              duration: small ? 0.4 : 0.65,
+              delay: small ? 0 : Math.min(index, 4) * 0.09,
+              ease,
+            },
+          },
+    // A photo that settles from a slight zoom as it scrolls in (not on phones).
+    settle:
+      off || small
+        ? {}
+        : {
+            initial: { scale: 1.08 },
+            whileInView: { scale: 1 },
+            viewport: { once: true, amount: 0.2 },
+            transition: { duration: 1.2, ease },
+          },
+  };
 }
 export function Button({ href, children, secondary = false, icon, ...rest }) {
   return (
@@ -173,7 +214,7 @@ export function Footer() {
             <a href="/watch-listen">Watch &amp; Listen</a>
             <a href="/faith">Mass &amp; Prayer</a>
             <a href="/impact#newsletters">Newsletters</a>
-            <a href="/publications">Publications &amp; store · Commercial</a>
+            <a href="/publications">Publications &amp; store</a>
           </div>
           <div>
             <h3>Follow HRF</h3>
@@ -192,11 +233,11 @@ export function Footer() {
           <span>© Holy Redeemer Foundation</span>
           <div>
             {[
-              ["Privacy", "/privacy-policy"],
-              ["Terms", "/terms-and-conditions"],
-              ["Refunds & cancellations", "/refund-policy"],
+              ["Privacy", services.privacy],
+              ["Terms", services.terms],
+              ["Refunds & cancellations", services.refunds],
             ].map(([l, u]) => (
-              <a key={u} href={origin + u}>
+              <a key={u} href={u}>
                 {l}
               </a>
             ))}
@@ -293,7 +334,8 @@ export function Carousel() {
       <div className="slide-controls">
         <div className="slide-counter">
           <strong>{String(index + 1).padStart(2, "0")}</strong>
-          <span>/</span>04
+          <span>/</span>
+          {String(slideOrder.length).padStart(2, "0")}
         </div>
         <div className="slide-dots">
           {slideOrder.map((s, i) => (
@@ -323,12 +365,20 @@ export function Carousel() {
   );
 }
 export function WorkGrid() {
+  const { reveal, settle } = useScrollMotion();
   return (
     <div className="work-grid">
-      {initiatives.map((i) => (
-        <a className="work-card" href={pathFor(i)} key={i.slug}>
+      {initiatives.map((i, n) => (
+        <motion.a
+          className="work-card"
+          href={pathFor(i)}
+          key={i.slug}
+          {...reveal(n)}
+        >
           <div className="card-image">
-            <Photo id={i.image} />
+            <motion.div className="card-photo" {...settle}>
+              <Photo id={i.image} />
+            </motion.div>
             <span className="card-icon">
               <Icon name={i.icon} />
             </span>
@@ -338,7 +388,7 @@ export function WorkGrid() {
             <h3>{i.title}</h3>
             <p>{i.intro}</p>
           </div>
-        </a>
+        </motion.a>
       ))}
     </div>
   );
@@ -355,10 +405,15 @@ export function SectionTitle({ eye, title, children }) {
   );
 }
 export function ProgrammeLinks() {
+  const { reveal } = useScrollMotion();
   return (
     <div className="programme-list">
-      {programmes.map((p) => (
-        <a key={p.slug} href={"/watch-listen/" + p.slug}>
+      {programmes.map((p, n) => (
+        <motion.a
+          key={p.slug}
+          href={"/watch-listen/" + p.slug}
+          {...reveal(n)}
+        >
           <div>
             <small>{p.audience}</small>
             <h3>{p.title}</h3>
@@ -367,7 +422,7 @@ export function ProgrammeLinks() {
           <span className="round-icon">
             <Play size={17} />
           </span>
-        </a>
+        </motion.a>
       ))}
     </div>
   );
@@ -398,6 +453,7 @@ export function GivingBand() {
 }
 export function Home() {
   const reduce = useReducedMotion();
+  const { reveal, settle } = useScrollMotion();
   return (
     <>
       <section className="hero">
@@ -416,9 +472,8 @@ export function Home() {
               <em>Here to serve.</em>
             </h1>
             <p>
-              We’re a Section 8 charitable nonprofit rooted in Catholic and
-              Christian values, serving communities through education, media,
-              books and meals.
+              A Section 8 charitable nonprofit serving communities through
+              education, media, books and meals.
             </p>
             <div className="actions">
               <Button href="/our-work">Explore our work</Button>
@@ -454,8 +509,10 @@ export function Home() {
       </section>
       <section className="media-feature">
         <div className="container media-layout">
-          <div className="media-intro">
-            <Photo id="media" />
+          <motion.div className="media-intro" {...reveal()}>
+            <motion.div className="media-photo" {...settle}>
+              <Photo id="media" />
+            </motion.div>
             <div>
               <Kicker>Watch &amp; listen</Kicker>
               <h2>
@@ -467,12 +524,12 @@ export function Home() {
                 Explore our media
               </a>
             </div>
-          </div>
+          </motion.div>
           <ProgrammeLinks />
         </div>
       </section>
       <section className="container section two-features">
-        <div>
+        <motion.div {...reveal(0)}>
           <Icon name="faith" />
           <h2>A place for faith.</h2>
           <p>
@@ -482,14 +539,11 @@ export function Home() {
           <a className="text-link" href="/faith">
             Mass, prayer &amp; formation
           </a>
-        </div>
-        <div>
+        </motion.div>
+        <motion.div {...reveal(1)}>
           <Icon name="file" />
           <h2>From the Foundation.</h2>
-          <p>
-            Read the September 2026 newsletter for a closer look at the life of
-            our community.
-          </p>
+          <p>Community news and reflections in the September 2026 newsletter.</p>
           <div className="actions">
             <a className="text-link" href={newsletter}>
               Read the newsletter (PDF)
@@ -501,7 +555,7 @@ export function Home() {
               Request updates
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
       <GivingBand />
     </>
@@ -521,15 +575,38 @@ export function PageIntro({ eye, title, children }) {
     </div>
   );
 }
-export function LinkRow({ href, title, children, icon }) {
+// Links to working services (DBTS, Zoho, YouTube) carry a visible label and
+// an outward arrow, so visitors can tell when they leave the new pages.
+export function LinkRow({
+  href,
+  title,
+  children,
+  icon,
+  service,
+  index = 0,
+  still = false,
+}) {
+  const { reveal } = useScrollMotion();
+  const external = /^https?:/.test(href);
   return (
-    <a className="link-row" href={href}>
+    <motion.a
+      className="link-row"
+      href={href}
+      {...(still ? {} : reveal(index))}
+    >
       {icon && <Icon name={icon} />}
       <div>
         <h3>{title}</h3>
         {children && <p>{children}</p>}
+        {external && service && (
+          <span className="service-tag">Opens {service}</span>
+        )}
       </div>
-      <ChevronRight size={18} aria-hidden="true" />
-    </a>
+      {external ? (
+        <ArrowUpRight size={18} aria-hidden="true" />
+      ) : (
+        <ChevronRight size={18} aria-hidden="true" />
+      )}
+    </motion.a>
   );
 }

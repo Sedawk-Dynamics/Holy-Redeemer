@@ -1,4 +1,4 @@
-@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/inter-tight";
 @import "@fontsource-variable/source-sans-3";
 :root {
   --ink: #163c4c;
@@ -9,7 +9,7 @@
   --clay: #a94828;
   --gold: #efb164;
   --muted: #50636a;
-  --display: "Bricolage Grotesque Variable", Arial, sans-serif;
+  --display: "Inter Tight Variable", "Segoe UI", Arial, sans-serif;
   --sans: "Source Sans 3 Variable", "Segoe UI", sans-serif;
   --page-title: clamp(2.35rem, 1.65rem + 3vw, 4.25rem);
   --section-title: clamp(1.85rem, 1.4rem + 1.85vw, 3rem);
@@ -78,15 +78,15 @@ h3 {
 }
 h1 {
   font-size: var(--page-title);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.018em;
 }
 h2 {
   font-size: var(--section-title);
-  letter-spacing: -0.032em;
+  letter-spacing: -0.014em;
 }
 h3 {
   font-size: var(--card-title);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.006em;
 }
 small,
 .small-label {
@@ -158,17 +158,8 @@ p {
   text-transform: uppercase;
 }
 .kicker {
-  display: flex;
-  gap: 11px;
-  align-items: center;
   margin-bottom: 14px;
   color: var(--clay);
-}
-.kicker > span {
-  display: block;
-  width: 26px;
-  height: 1.5px;
-  background: currentColor;
 }
 .btn {
   border: 1px solid transparent;
@@ -245,7 +236,7 @@ header {
   font-family: var(--display);
   font-size: 1.04rem;
   font-weight: 650;
-  letter-spacing: 0.085em;
+  letter-spacing: 0.07em;
   line-height: 1.4;
 }
 .brand small {
@@ -451,7 +442,7 @@ header {
 }
 .slide-caption a {
   font: 600 var(--subheading) / 1.18 var(--display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 .slide-caption a:hover {
   text-decoration: underline;
@@ -583,8 +574,11 @@ header {
 }
 .card-image {
   position: relative;
-  height: clamp(140px, 13.8vw, 215px);
+  height: clamp(170px, 16.5vw, 260px);
   overflow: hidden;
+}
+.card-photo {
+  height: 100%;
 }
 .card-image img {
   height: 100%;
@@ -642,14 +636,17 @@ header {
   align-items: end;
   background: var(--night);
 }
-.media-intro > img,
+.media-intro > .media-photo,
 .media-intro:after {
   position: absolute;
   inset: 0;
+  z-index: -2;
+  padding: 0;
+}
+.media-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -2;
 }
 .media-intro:after {
   content: "";
@@ -857,39 +854,157 @@ footer {
   object-fit: cover;
   border-radius: 4px;
 }
-.review {
-  line-height: 1.6;
+/* Labels on links to working services (DBTS, Zoho, YouTube) */
+.service-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border: 1px solid #b9bfb6;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
-.review section {
-  margin: 0 0 44px;
+
+/* Initiative pages: large photo, then two short facts */
+.initiative {
+  padding-block: clamp(30px, 4vw, 56px) clamp(58px, 6vw, 96px);
 }
-.review h2 {
-  font-size: 2.5rem;
-  margin-bottom: 14px;
+.photo-banner {
+  position: relative;
+  height: clamp(250px, 36vw, 520px);
+  overflow: hidden;
+  border-radius: 8px 72px 8px 8px;
+  background: var(--night);
 }
-.review h3 {
-  margin: 20px 0 6px;
+.photo-banner-inner {
+  height: 100%;
 }
-.review a {
-  text-decoration: underline;
-}
-.review li {
-  margin-bottom: 6px;
-}
-.review table {
-  border-collapse: collapse;
+.photo-banner img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.review td,
-.review th {
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-  padding: 10px 8px;
+.initiative-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 72px);
+  margin: clamp(34px, 4vw, 52px) 0 30px;
 }
-.review code {
-  overflow-wrap: anywhere;
+.initiative-facts svg {
+  color: var(--clay);
 }
+.initiative-facts h2 {
+  margin: 12px 0 10px;
+  font-size: var(--subheading);
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.about-grid .prose p {
+  margin-block: 14px 0;
+}
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.area-grid a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  height: 100%;
+  min-height: 128px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf7;
+  font-weight: 620;
+  line-height: 1.25;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.area-grid a:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #173f5114;
+}
+.area-grid svg {
+  color: var(--clay);
+}
+.roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.roles > div {
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf9;
+}
+.roles > div:first-child {
+  border-top: 4px solid var(--clay);
+}
+.roles > div:last-child {
+  border-top: 4px solid var(--blue);
+}
+.roles ul {
+  margin: 14px 0 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+}
+.roles li + li {
+  margin-top: 6px;
+}
+.roles-note {
+  margin-top: 20px;
+}
+.roles-note a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Publications */
+.pub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6vw, 90px);
+  align-items: start;
+}
+.pub-block h2 {
+  font-size: var(--subheading);
+}
+.pub-block > p:not(.kicker) {
+  margin: 12px 0 10px;
+}
+.pub-give {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.pub-give h2 {
+  font-size: var(--subheading);
+}
+.pub-give p:not(.kicker) {
+  margin-top: 8px;
+}
+
 @media (max-width: 1050px) {
   .container {
     width: 92%;
@@ -997,9 +1112,6 @@ footer {
   .credits {
     grid-template-columns: 1fr;
   }
-  .review table {
-    font-size: 0.9rem;
-  }
 }
 @media (max-width: 620px) {
   .container {
@@ -1027,10 +1139,21 @@ footer {
   .hero-grid,
   .media-layout,
   .detail-grid,
-  .two-features {
+  .two-features,
+  .initiative-facts,
+  .about-grid,
+  .roles,
+  .pub-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
+  .area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photo-banner {
+    border-top-right-radius: 48px;
+  }
+
   .hero-grid {
     padding-block: 38px 22px;
   }
@@ -1131,10 +1254,6 @@ footer {
   }
   .credits article {
     align-items: flex-start;
-  }
-  .review td,
-  .review th {
-    padding: 8px 3px;
   }
 }
 @media (max-width: 370px) {
