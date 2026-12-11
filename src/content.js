@@ -137,6 +137,7 @@ export const channels = [
     icon: "tv",
     text: "Watch programmes and faith-filled video on demand.",
     url: services.tv,
+    image: "/images/services/tv.webp",
     service: "the TV app",
   },
   {
@@ -144,6 +145,7 @@ export const channels = [
     icon: "audio",
     text: "Listen to talks, devotional audio and conversations.",
     url: services.voice,
+    image: "/images/services/voice.webp",
     service: "the audio app",
   },
   {
@@ -151,7 +153,16 @@ export const channels = [
     icon: "faith",
     text: "Find a space for prayer and share a prayer request.",
     url: services.prayer,
+    image: "/images/services/prayer.webp",
     service: "the prayer app",
   },
+];
+// The four Holy Redeemer apps, shown with their own icons on the home page.
+// They stay on DBTS; the store is run by Sanctus Redemptor.
+export const ministryApps = [
+  { name: "TV", text: "Faith-filled programmes on demand.", action: "Watch now", url: services.tv, image: "/images/services/tv.webp", tone: "tv" },
+  { name: "Store", text: "Books, gifts and essentials.", action: "Shop now", url: services.store, image: "/images/services/store.webp", tone: "store" },
+  { name: "Voice", text: "Catholic radio and inspiring talks.", action: "Listen now", url: services.voice, image: "/images/services/voice.webp", tone: "voice" },
+  { name: "Prayer", text: "Share a prayer request. We pray with you.", action: "Request prayer", url: services.prayer, image: "/images/services/prayer.webp", tone: "prayer" },
 ];
 export const pathFor = (item) => "/our-work/" + item.slug;

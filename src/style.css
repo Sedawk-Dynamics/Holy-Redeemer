@@ -126,7 +126,6 @@ p {
 .section-heading,
 .header-inner,
 .nav-buttons,
-.hub-inner,
 .legal,
 .slide-controls {
   display: flex;
@@ -147,7 +146,6 @@ p {
 }
 .kicker,
 .small-label,
-.hub-label,
 .card-body small,
 .programme-list small {
   font-family: var(--sans);
@@ -502,47 +500,6 @@ header {
 }
 .slide-arrows button:hover {
   background: #ffffff20;
-}
-.hub-bar {
-  border-bottom: 1px solid var(--line);
-  background: #eeeae0;
-}
-.hub-inner {
-  min-height: 70px;
-  justify-content: space-between;
-  gap: 20px;
-}
-.hub-label {
-  font-size: 0.72rem;
-  color: #4c6067;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.hub-label i {
-  display: block;
-  width: 12px;
-  height: 12px;
-  border: 1px solid #88745d;
-  transform: rotate(45deg);
-  box-shadow:
-    inset 0 0 0 2px #eeeae0,
-    inset 0 0 0 3px #88745d;
-}
-.hub-inner > a {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 0.95rem;
-  font-weight: 590;
-  padding-left: clamp(16px, 4vw, 75px);
-  border-left: 1px solid #c6c8be;
-}
-.hub-inner > a:hover {
-  color: var(--clay);
-}
-.hub-inner > a > svg:last-child {
-  opacity: 0.6;
 }
 .section-heading {
   align-items: flex-end;
@@ -1005,7 +962,122 @@ footer {
   margin-top: 8px;
 }
 
+/* Ministry hub: the four Holy Redeemer apps on arched cards. */
+.apps {
+  padding-block: clamp(58px, 6vw, 92px);
+  background: linear-gradient(#f1eee5, var(--paper));
+  border-bottom: 1px solid var(--line);
+}
+.apps-head {
+  max-width: 640px;
+  margin: 0 auto clamp(30px, 3.4vw, 48px);
+  text-align: center;
+}
+.apps-head h2 {
+  font-size: var(--section-title);
+}
+.apps-head p {
+  margin-top: 12px;
+}
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 1.8vw, 26px);
+}
+.app-card {
+  --tone: #b9c8d0;
+  --ink: #2c4a5a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(22px, 2.2vw, 30px) 20px 26px;
+  border: 1px solid #e2ded2;
+  border-radius: 999px 999px 16px 16px;
+  background: linear-gradient(180deg, var(--tone) 0%, color-mix(in srgb, var(--tone) 35%, #fffdf9) 34%, #fffdf9 60%);
+  box-shadow: 0 10px 28px #16394a14;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s;
+}
+.app-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px #16394a26;
+}
+.app-store {
+  --tone: #205c7b;
+  --ink: #1d536d;
+}
+.app-voice {
+  --tone: #8f2f2a;
+  --ink: #8a2b25;
+}
+.app-prayer {
+  --tone: #7b5b9e;
+  --ink: #5b3f7a;
+}
+.app-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 10vw, 148px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffffd9;
+  box-shadow:
+    0 0 0 6px #ffffff59,
+    0 12px 26px #0b243033;
+  margin-bottom: 22px;
+}
+.app-icon img {
+  width: 82%;
+  height: auto;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-card:hover .app-icon img {
+  transform: scale(1.07) rotate(-2deg);
+}
+.app-card small {
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.app-card h3 {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+}
+.app-card p {
+  margin: 8px 0 18px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.app-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 620;
+}
+.link-row-image {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 @media (max-width: 1050px) {
+  .apps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 760px;
+    margin-inline: auto;
+  }
   .container {
     width: 92%;
   }
@@ -1023,9 +1095,6 @@ footer {
   }
   .hero-grid {
     gap: 4%;
-  }
-  .hub-inner > a {
-    padding-left: 20px;
   }
   .work-grid {
     gap: 13px;
@@ -1080,17 +1149,6 @@ footer {
   }
   .photo-window {
     height: 300px;
-  }
-  .hub-inner {
-    gap: 10px;
-  }
-  .hub-inner > a {
-    padding-left: 12px;
-    gap: 6px;
-    font-size: 0.81rem;
-  }
-  .hub-inner > a > svg:last-child {
-    display: none;
   }
   .work-grid {
     grid-template-columns: 1fr 1fr;
@@ -1180,31 +1238,6 @@ footer {
   .slide-controls {
     padding-top: 8px;
   }
-  .hub-inner {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px 0;
-    padding-block: 15px;
-  }
-  .hub-label {
-    grid-column: 1/-1;
-    font-size: 0.76rem;
-  }
-  .hub-inner > a {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 5px;
-    font-size: 0.875rem;
-    line-height: 1.18;
-    padding-left: 8px;
-  }
-  .hub-inner > a:nth-child(2) {
-    border: 0;
-    padding-left: 0;
-  }
-  .hub-inner > a svg {
-    width: 17px;
-  }
   .section-heading {
     align-items: start;
     flex-direction: column;
@@ -1259,6 +1292,21 @@ footer {
     align-items: flex-start;
   }
 }
+@media (max-width: 520px) {
+  .app-card {
+    padding: 18px 12px 20px;
+  }
+  .app-icon {
+    width: 92px;
+    margin-bottom: 14px;
+  }
+  .app-card p {
+    font-size: 0.88rem;
+  }
+  .app-action {
+    font-size: 0.84rem;
+  }
+}
 @media (max-width: 370px) {
   .brand > span:last-child {
     font-size: 0.72rem;
@@ -1267,9 +1315,6 @@ footer {
     padding: 0.55rem;
   }
   .work-grid {
-    grid-template-columns: 1fr;
-  }
-  .hub-inner > a {
     grid-template-columns: 1fr;
   }
 }

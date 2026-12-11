@@ -19,15 +19,14 @@ import {
   Mail,
   Headphones,
   HandHeart,
-  ExternalLink,
   Sun,
   FileText,
   ArrowUpRight,
 } from "lucide-react";
 import {
-  channels,
   enquire,
   initiatives,
+  ministryApps,
   nav,
   pathFor,
   programmes,
@@ -485,20 +484,7 @@ export function Home() {
           <Carousel />
         </div>
       </section>
-      <div className="hub-bar">
-        <div className="container hub-inner">
-          <span className="hub-label">
-            <i /> Ministry hub
-          </span>
-          {channels.map((c) => (
-            <a key={c.title} href={c.url}>
-              <Icon name={c.icon} />
-              <span>{c.title}</span>
-              <ExternalLink size={13} />
-            </a>
-          ))}
-        </div>
-      </div>
+      <MinistryApps />
       <section className="section container">
         <SectionTitle eye="Our work" title="Faith put into practice.">
           <a className="text-link" href="/our-work">
@@ -561,6 +547,42 @@ export function Home() {
     </>
   );
 }
+// The four Holy Redeemer apps with their own icons. Each opens the app's
+// existing page on theholyredeemer.org.
+export function MinistryApps() {
+  const { reveal } = useScrollMotion();
+  return (
+    <section className="apps" aria-labelledby="apps-title">
+      <div className="container">
+        <motion.div className="apps-head" {...reveal()}>
+          <Kicker>Ministry hub</Kicker>
+          <h2 id="apps-title">Accompanying your faith journey.</h2>
+          <p>Four ways to watch, shop, listen and pray, all in one place.</p>
+        </motion.div>
+        <div className="apps-grid">
+          {ministryApps.map((app, n) => (
+            <motion.a
+              key={app.name}
+              href={app.url}
+              className={"app-card app-" + app.tone}
+              {...reveal(n)}
+            >
+              <span className="app-icon">
+                <img src={app.image} alt="" width="160" height="160" loading="lazy" decoding="async" />
+              </span>
+              <small>Holy Redeemer</small>
+              <h3>{app.name}</h3>
+              <p>{app.text}</p>
+              <span className="app-action">
+                {app.action} <ArrowUpRight size={16} aria-hidden="true" />
+              </span>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 export function PageIntro({ eye, title, children }) {
   return (
     <div className="page-intro">
@@ -582,6 +604,7 @@ export function LinkRow({
   title,
   children,
   icon,
+  image,
   service,
   index = 0,
   still = false,
@@ -594,7 +617,11 @@ export function LinkRow({
       href={href}
       {...(still ? {} : reveal(index))}
     >
-      {icon && <Icon name={icon} />}
+      {image ? (
+        <img className="link-row-image" src={image} alt="" width="56" height="56" loading="lazy" decoding="async" />
+      ) : (
+        icon && <Icon name={icon} />
+      )}
       <div>
         <h3>{title}</h3>
         {children && <p>{children}</p>}

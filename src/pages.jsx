@@ -210,6 +210,7 @@ export function Watch() {
               href={c.url}
               title={c.title}
               icon={c.icon}
+              image={c.image}
               service={c.service}
               index={n}
             >
